@@ -1,0 +1,15 @@
+node_modules
+backend/data/*.sqlite
+backend/data/*.sqlite-wal
+backend/data/*.sqlite-shm
+frontend/distPORT=4000
+NODE_ENV=development
+JWT_SECRET=81970b0d24894a55bd33dac39ab6c4597a238603497e853f5c97c17dd9de680353123650cb9181e80530de1d7d1c2e06
+CORS_ORIGIN=http://localhost:5173
+DB_PATH=./backend/data/shiftflex.sqlite
+PAYMENT_PROVIDER=test_sandbox
+AI_PROVIDER=rule_based
+VITE_MAP_PROVIDER=osm
+
+.env
+*.log
