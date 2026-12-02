@@ -1,0 +1,14 @@
+{
+  "name": "shiftflex",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShiftFlex — Flexible short-term shift marketplace for workers and employers",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm --prefix frontend run build",
+    "start": "node backend/src/server.js",
+    "test:api": "node backend/tests/e2e.test.mjs",
+    "migrate": "node backend/src/db/migrate.js",
+    "seed": "node backend/src/db/seed.js"
+  }
+}

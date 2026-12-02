@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #f7f8fb;
+    --bg-surface: #ffffff;
+    --bg-elevated: #eef1f6;
+    --bg-glass: rgba(255, 255, 255, 0.82);
+    --border-subtle: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.18);
+    --text-primary: #0b0d12;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+    --accent-lime: #c8f169;
+    --accent-lime-hover: #b6e54b;
+    --accent-lime-text: #4d7200;
+    --accent-ink: #0f1604;
+    --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.09);
+  }
+
+  html.dark {
+    --bg-canvas: #07080a;
+    --bg-surface: #0f1116;
+    --bg-elevated: #171a22;
+    --bg-glass: rgba(13, 15, 20, 0.82);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text-primary: #f5f7fa;
+    --text-secondary: #a1a8b8;
+    --text-muted: #6e7687;
+    --accent-lime: #c8f169;
+    --accent-lime-hover: #d6f787;
+    --accent-lime-text: #c8f169;
+    --accent-ink: #080b04;
+    --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.65);
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom utility classes for theme surfaces */
+.sf-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.sf-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.sf-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sf-btn-lime {
+  background-color: var(--accent-lime);
+  color: var(--accent-ink);
+  font-weight: 700;
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.2s ease;
+}
+
+.sf-btn-lime:hover:not(:disabled) {
+  background-color: var(--accent-lime-hover);
+  box-shadow: 0 0 24px rgba(200, 241, 105, 0.32);
+  transform: translateY(-1px);
+}
+
+.sf-btn-lime:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.sf-input {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-radius: 0.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sf-input:focus {
+  outline: none;
+  border-color: var(--accent-lime);
+  box-shadow: 0 0 0 3px rgba(200, 241, 105, 0.18);
+}
+
+/* Futuristic grid background */
+.sf-radar-grid {
+  background-image:
+    linear-gradient(to right, rgba(200, 241, 105, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 241, 105, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+html:not(.dark) .sf-radar-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+}
+
+/* Radar pulse animation */
+@keyframes sfPulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+.sf-pulse-ring {
+  animation: sfPulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-pulse-ring {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Leaflet map theme tweaks */
+.leaflet-container {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-elevated);
+  z-index: 1;
+}
+
+html.dark .sf-leaflet-dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(75%);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card) !important;
+  border-radius: 14px !important;
+}
+
+.leaflet-popup-close-button {
+  color: var(--text-secondary) !important;
+}
